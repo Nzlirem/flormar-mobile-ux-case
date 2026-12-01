@@ -1,38 +1,71 @@
-# Flormar Mobile App: Enhancing Profile Flows & CRM Data Quality (Product Case Study)
+# Flormar Mobile App — Profile Management UX & Product Case Study
 
-An independent product management and UX analysis exploring opportunities to optimize user onboarding, profile data synchronization, and CRM segmentation within the Flormar mobile application.
+An independent product and UX analysis of the profile management experience in the Flormar iOS application.
 
-## 📌 Overview
-During a product teardown of the Flormar mobile application, I identified an optimization opportunity within the profile update and onboarding flows. This case study outlines the discovery, analytical diagnostic, strategic phased solution, and expected business impact.
+This case study documents observed usability behavior, a proposed interface redesign, and product requirements for a clearer personal-information update flow.
 
-## 🔑 Key Findings & UX Insights
-* **The Feedback Gap:** Users can update their birth date in the "My Profile" (*Profilim*) section, but tapping "Save" (*Kaydet*) triggers no visual confirmation (toast message or pop-up).
-* **State & Data Consistency:** The update process encounters a synchronization friction, leading to a silent failure where the backend database may not reliably persist the new value.
-* **CRM & Business Impact:** Inaccurate or missing birth date data degrades personalized marketing campaigns (e.g., automated birthday discounts) and erodes long-term user trust.
+## Project overview
 
----
+- **Product:** Flormar mobile application (iOS)
+- **Focus:** Profile overview, personal information, birth date selection, save feedback
+- **Work:** Manual usability observation, UX audit, user journey, UI concept, product requirements
+- **Design status:** Proposed redesign; not implemented in the Flormar application
 
-## 💡 Strategic Solution: 3-Phase Product Roadmap
+## Problem observed
 
-| Phase | Scope | Objective |
-| :--- | :--- | :--- |
-| **Phase 1 (UX & Feedback)** | Optimize the profile update API/state persistence and implement clear UI confirmation toast notifications upon saving. | Increase user control, transparency, and data reliability. |
-| **Phase 2 (Onboarding)** | Introduce an *optional* Birth Date field during initial sign-up with value-driven micro-copy. | Capture clean CRM data early without hurting registration rates. |
-| **Phase 3 (Data Hygiene)** | Audit existing profile records to refine CRM segmentation rules and ensure accurate campaign targeting. | Maximize marketing ROI and prevent irrelevant notifications. |
+During repeated manual testing, the selected birth date did not appear in the personal information form after confirming the date picker with **“Tamam”**. Tapping **“Kaydet”** produced no visible feedback. After leaving and reopening the profile, the birth date field remained empty.
 
----
+Other profile fields, including first name and last name, could be edited and saved during the same testing.
 
-## 🛠️ SQL Diagnostics & Data Analysis
-To evaluate birth date distribution and detect default or missing value anomalies in a production database, the following diagnostic query was designed:
+These observations are limited to the tester's iOS experience. They do not establish the underlying technical cause or confirm whether a backend request was sent or persisted.
 
-```sql
--- Analyzing birth date distribution to support CRM data hygiene and segmentation
-SELECT 
-    birth_date,
-    COUNT(*) AS total_users,
-    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS percentage_of_total
-FROM user_profiles
-WHERE birth_date IS NOT NULL
-GROUP BY birth_date
-ORDER BY total_users DESC
-LIMIT 10;
+## Key UX findings
+
+1. **Date picker → form:** The selected date is not reflected in the profile form after confirmation.
+2. **Save feedback:** No visible success, error, or loading feedback was observed after tapping Save.
+3. **Reopening the profile:** The birth date field remains empty after navigating away and returning.
+
+See [the UX audit](02-ux-ui/ux-audit.md) for details and [the user journey](01-product-discovery/user-journey.md) for the current and proposed flows.
+
+## Proposed design
+
+The redesign retains a visual direction inspired by Flormar's brand identity and covers four screens:
+
+- Profile Overview
+- Personal Information
+- Error State
+- Success State
+
+The proposed interaction also requires a selected birth date to appear in the form immediately after the date picker is confirmed. The four screens represent a design concept, not a shipped product change.
+
+### Design screens
+
+| Profile Overview | Personal Information |
+|---|---|
+| ![Profile Overview](Assets/screenshots/01-profile-overview.jpg) | ![Personal Information](Assets/screenshots/02-profile-details.jpg) |
+
+| Error State | Success State |
+|---|---|
+| ![Error State](Assets/screenshots/03-error-state.jpg) | ![Success State](Assets/screenshots/04-success-state.jpg) |
+
+## Product requirements
+
+The proposed user story and acceptance criteria are documented in [user-stories.md](03-business-analysis/user-stories.md).
+
+## Scope and limitations
+
+- Testing was performed manually on an iPhone/iOS device by one tester, with repeated attempts.
+- The behavior was not independently validated across multiple users or devices.
+- No source code, API traffic, backend database, or Flormar CRM data was accessed.
+- Potential technical causes (such as UI state synchronization, field mapping, formatting, or validation) remain hypotheses.
+- Any data-quality or CRM benefits discussed are potential business opportunities, not measured outcomes.
+
+## Deliverables
+
+- [Problem statement](01-product-discovery/problem-statement.md)
+- [Current and proposed user journey](01-product-discovery/user-journey.md)
+- [UX audit](02-ux-ui/ux-audit.md)
+- [Design decisions](02-ux-ui/design-decisions.md)
+- [User story and acceptance criteria](03-business-analysis/user-stories.md)
+
+*This is an independent portfolio case study and is not affiliated with or endorsed by Flormar.*
